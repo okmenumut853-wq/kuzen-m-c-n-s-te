@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="utf-8" />
+        <title></title>
+    </head>
+    <body>
+        <!DOCTYPE html>
+        <html lang="tr">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>İyi ki Doğdun Berfin</title>
+            <style>
+                body {
+                    margin: 0;
+                    height: 100vh;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+                    background: pink;
+                    font-family: 'Cursive', sans-serif;
+                    overflow: hidden;
+                }
+
+                /* Geçiş efekti */
+                .fade-out {
+                    animation: fadeOut 1s forwards;
+                }
+
+                @keyframes fadeOut {
+                    to {
+                        opacity: 0;
+                        transform: scale(0.9);
+                    }
+                }
+
+                h1 {
+                    font-size: 3em;
+                    color: #fff;
+                    text-shadow: 0 0 20px #fff, 0 0 40px #ff69b4, 0 0 60px #ff1493;
+                    animation: glow 2s infinite alternate, float 3s ease-in-out infinite;
+                    text-align: center;
+                    margin-top: 50px;
+                    display: none;
+                }
+
+                @keyframes glow {
+                    from {
+                        text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4, 0 0 30px #ff1493;
+                    }
+
+                    to {
+                        text-shadow: 0 0 20px #fff, 0 0 40px #ff69b4, 0 0 60px #ff1493;
+                    }
+                }
+
+                @keyframes float {
+                    0%, 100% {
+                        transform: translateY(0);
+                    }
+
+                    50% {
+                        transform: translateY(-20px);
+                    }
+                }
+
+                button {
+                    padding: 15px 30px;
+                    font-size: 1.5em;
+                    cursor: pointer;
+                    border: none;
+                    border-radius: 10px;
+                    background: #ff69b4;
+                    color: #fff;
+                    box-shadow: 2px 2px 10px #ff1493;
+                    transition: transform 0.2s;
+                }
+
+                    button:hover {
+                        transform: scale(1.1);
+                    }
+
+                /* Mesaj kutusu */
+                #messageBox {
+                    display: none;
+                    margin-top: 30px;
+                    text-align: center;
+                }
+
+                textarea {
+                    width: 300px;
+                    height: 100px;
+                    border-radius: 10px;
+                    border: 2px solid #ff69b4;
+                    padding: 10px;
+                    resize: none;
+                    font-family: 'Cursive';
+                    font-size: 1em;
+                }
+
+                .msg-btn {
+                    margin-top: 10px;
+                    padding: 10px 20px;
+                    border: none;
+                    background: #ff1493;
+                    color: white;
+                    border-radius: 8px;
+                    cursor: pointer;
+                }
+
+                /* Gönderilen mesajlar */
+                #sentMessages {
+                    margin-top: 20px;
+                    max-width: 80%;
+                    text-align: center;
+                    color: #fff;
+                    font-size: 1.2em;
+                    font-family: 'Cursive';
+                    text-shadow: 0 0 5px #fff, 0 0 10px #ff69b4;
+                    animation: glowText 2s infinite alternate;
+                }
+
+                @keyframes glowText {
+                    from {
+                        text-shadow: 0 0 5px #fff, 0 0 10px #ff69b4, 0 0 20px #ff1493;
+                    }
+
+                    to {
+                        text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4, 0 0 30px #ff1493;
+                    }
+                }
+            </style>
+        </head>
+        <body>
+
+            <button id="showBtn">Tıkla ve Gör</button>
+
+            <h1 id="birthdayText">🎀🎂<br>💝💝İYİ Kİ DOĞDUN 🎀🎂<br>🎀🎂BERFİN ABLA 🎀🎂<br>🎀🎂💝</h1>
+
+            <div id="messageBox">
+                <h3>💌 Berfin abla için not :)</h3>
+                <textarea id="userMessage"> Berfin,Abla iyi ki doğdun! Her günün senin kadar özel, gülüşün kadar parlak ve kalbin kadar güzel geçsin. Hayatın sana sadece mutluluk, sürprizler ve güzel anılar getirsin. Doğum günün kutlu olsun iyki varsın! 🎂💖</textarea><br>
+                <button class="msg-btn" onclick="sendMessage()">Gönder</button>
+            </div>
+
+            <div id="sentMessages"></div>
+
+            <script>
+  const btn = document.getElementById("showBtn");
+  const text = document.getElementById("birthdayText");
+  const messageBox = document.getElementById("messageBox");
+  const sentMessages = document.getElementById("sentMessages");
+
+  btn.addEventListener("click", () => {
+    btn.classList.add("fade-out");
+    setTimeout(() => {
+      btn.style.display = "none";
+      text.style.display = "block";
+      messageBox.style.display = "block";
+      startConfetti();
+    }, 1000);
+  });
+
+  // 🎆 Konfeti efekti
+  function startConfetti() {
+    const colors = ['#ff69b4', '#ffffff', '#ff1493', '#ffd1dc', '#ffb6c1'];
+    setInterval(() => {
+      const confetti = document.createElement('div');
+      confetti.style.position = 'fixed';
+      confetti.style.top = '-10px';
+      confetti.style.left = Math.random() * window.innerWidth + 'px';
+      confetti.style.width = '8px';
+      confetti.style.height = '8px';
+      confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.borderRadius = '50%';
+      confetti.style.opacity = Math.random();
+      confetti.style.transform = `rotate(${Math.random()*360}deg)`;
+      confetti.style.animation = `fall ${Math.random()*3 + 2}s linear forwards`;
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 5000);
+    }, 100);
+  }
+
+  // 🎉 Konfeti düşüş animasyonu
+  const style = document.createElement('style');
+  style.innerHTML = `
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // 💬 Mesaj gönderme ve ekranda parlak şekilde gösterme
+  function sendMessage() {
+    const msg = document.getElementById("userMessage").value.trim();
+    if (msg) {
+      const messageEl = document.createElement('p');
+      messageEl.innerText = msg;
+      messageEl.style.animation = "glowText 2s infinite alternate";
+      sentMessages.appendChild(messageEl);
+      document.getElementById("userMessage").value = "";
+    } else {
+      alert("Boş mesaj gönderemezsin 😅");
+    }
+  }
+            </script>
+
+        </body>
+    </html>
+</body>
+</html>
+</body>
+</html>
